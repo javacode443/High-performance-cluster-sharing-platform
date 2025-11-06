@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.KetirenwuDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.KetirenwuEntity" id="ketirenwuMap">
+        <result property="ketimingcheng" column="ketimingcheng"/>
+        <result property="ketifenlei" column="ketifenlei"/>
+        <result property="ketizhaopian" column="ketizhaopian"/>
+        <result property="ketirenwu" column="ketirenwu"/>
+        <result property="ketiyaodian" column="ketiyaodian"/>
+        <result property="ketijianjie" column="ketijianjie"/>
+        <result property="ketixiangqing" column="ketixiangqing"/>
+        <result property="jiaoshizhanghao" column="jiaoshizhanghao"/>
+        <result property="jiaoshixingming" column="jiaoshixingming"/>
+        <result property="discussnum" column="discussnum"/>
+        <result property="storeupnum" column="storeupnum"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.KetirenwuVO" >
+		SELECT * FROM ketirenwu  ketirenwu         
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.KetirenwuVO" >
+		SELECT  ketirenwu.* FROM ketirenwu  ketirenwu 	
+ 		<where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.KetirenwuView" >
+
+		SELECT  ketirenwu.* FROM ketirenwu  ketirenwu 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.KetirenwuView" >
+		SELECT * FROM ketirenwu  ketirenwu <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>
